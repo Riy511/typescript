@@ -26,7 +26,7 @@ def run_command(command, cwd, env=None):
 
 def parse_cases(test_source):
     pattern = re.compile(
-        r"\\b(?:it|xit)\\(\\s*(['\"])(.*?)\\1\\s*,\\s*\\(\\)\\s*=>\\s*\\{",
+        r"\b(?:it|xit)\(\s*(['\"])(.*?)\1\s*,\s*\(\)\s*=>\s*\{",
         re.DOTALL,
     )
     matches = list(pattern.finditer(test_source))
@@ -42,7 +42,7 @@ def parse_cases(test_source):
         body = test_source[body_start:body_end]
 
         input_match = re.search(
-            r"steps\\(\\s*(-?\\d+(?:\\.\\d+)?)\\s*\\)", body
+            r"steps\(\s*(-?\d+(?:\.\d+)?)\s*\)", body
         )
         expected_match = re.search(r"const expected = (.+)", body)
 
@@ -89,10 +89,10 @@ def main():
     cases = parse_cases(original_tests)
 
     enabled_tests, enabled_count = re.subn(
-        r"\\bxit\\s*\\(", "it(", original_tests
+        r"\bxit\s*\(", "it(", original_tests
     )
     expected_disabled_count = len(
-        re.findall(r"\\bxit\\s*\\(", original_tests)
+        re.findall(r"\bxit\s*\(", original_tests)
     )
     if enabled_count != expected_disabled_count:
         raise AssertionError("Not all disabled exercise tests were enabled.")
@@ -154,7 +154,7 @@ def main():
             )
 
         summary = re.search(
-            r"Tests:\\s+(\\d+)\\s+passed,\\s+(\\d+)\\s+total",
+            r"Tests:\s+(\d+)\s+passed,\s+(\d+)\s+total",
             test_output,
         )
         if not summary:
@@ -258,9 +258,9 @@ console.log(JSON.stringify(results, null, 2));
             )
 
     (WORK / "run-summary.txt").write_text(
-        f"Exercise tests: {passed}/{total} passed\\n"
-        f"Before/after comparisons: {len(results)}/{len(results)} matched\\n"
-        f"Expected-result comparisons: {len(results)}/{len(results)} matched\\n"
+        f"Exercise tests: {passed}/{total} passed\n"
+        f"Before/after comparisons: {len(results)}/{len(results)} matched\n"
+        f"Expected-result comparisons: {len(results)}/{len(results)} matched\n"
     )
     print(f"PASS: {passed}/{total} exercise tests passed.")
     print(f"PASS: {len(results)} before/after results match.")
