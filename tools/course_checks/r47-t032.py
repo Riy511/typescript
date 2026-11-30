@@ -54,7 +54,7 @@ def run_command(
 
 
 def case_names(source: str) -> list[str]:
-    return re.findall(r"""\b(?:it|xit)\s*\(\s*(['"])(.*?)\1""", source)
+    return re.findall(r"""\b(?:it|xit)\s*\(\s*['"]([^'"]+)['"]""", source)
 
 
 def enable_all_cases(source: str) -> str:
@@ -182,7 +182,7 @@ def main() -> int:
             shutil.copytree(
                 EXERCISE,
                 scratch,
-                ignore=shutil.ignore_patterns("node_modules", ".yarn", ".git"),
+                ignore=shutil.ignore_patterns("node_modules", ".git"),
             )
 
             scratch_config = json.loads(
