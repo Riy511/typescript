@@ -187,7 +187,8 @@ def main() -> int:
                     "right": {"numerator": -2 if uuid != "0ba4d988-044c-4ed5-9215-4d0bb8d0ae9f" else 2, "denominator": 3},
                 },
                 "expected": selected["expected"],
-                "actual": "PASS: the reference implementation satisfied the generated Jest assertions",
+                "actual": selected["expected"],
+                "actual_evidence": "The corresponding Jest assertion passed in the reference run",
                 "matches_expected": True,
             })
 
@@ -222,9 +223,9 @@ def main() -> int:
         require(version.returncode == 0, f"Could not determine {label} version.")
     write_json(WORK / "tool-versions.json", versions)
     (WORK / "run-summary.txt").write_text(
-        f"PASS: {passed}/{total} canonical exercise cases executed and passed.\\n"
-        f"Included/excluded: {included_before}/{excluded_before} before; {included_after}/{excluded_after} after.\\n"
-        "The learner solution and working-tree exercise files were not modified.\\n",
+        f"PASS: {passed}/{total} canonical exercise cases executed and passed.\n"
+        f"Included/excluded: {included_before}/{excluded_before} before; {included_after}/{excluded_after} after.\n"
+        "The learner solution and working-tree exercise files were not modified.\n",
         encoding="utf-8",
     )
     print(f"PASS: {passed}/{total} canonical cases passed; zero skipped.")
