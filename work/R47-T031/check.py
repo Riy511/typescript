@@ -10,7 +10,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
-import tomllib
+import tomli as tomllib
 from pathlib import Path
 from typing import Any
 
@@ -125,7 +125,7 @@ def main() -> int:
         shutil.copytree(EXERCISE, temp_exercise, ignore=shutil.ignore_patterns("node_modules", ".git"))
 
         # Resolve all configured paths from config.json and substitute the reference only in the copy.
-        for solution_path, example_path in zip(solution_paths, example_paths, strict=True):
+        for solution_path, example_path in zip(solution_paths, example_paths):
             reference = EXERCISE / example_path
             target = temp_exercise / solution_path
             target.parent.mkdir(parents=True, exist_ok=True)
