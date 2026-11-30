@@ -202,7 +202,7 @@ def main() -> int:
             prepared_test_contents.append(prepared_source)
 
             install = run_command(
-                ["corepack", "yarn", "install"],
+                ["corepack", "yarn", "install", "--no-immutable"],
                 scratch,
                 env,
             )
